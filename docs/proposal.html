@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbourline: design proposal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+:root{--paper:#F7F5F0;--ink:#14201C;--deep:#0F3D33;--brass:#A87B32;--line:#DDD8CC;--serif:"Newsreader",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.6 var(--sans);background:#e9e6de;color:var(--ink);padding:32px 16px}
+.wrap{max-width:1200px;margin:0 auto}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+.note{margin:40px 0 16px}
+.note h2{font-size:30px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.sw{height:120px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--line);font-size:13px}
+table{width:100%;border-collapse:collapse;background:var(--paper);font-size:14px}
+td,th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+
+/* home mock: responds to its own width, so the same markup shows desktop and phone */
+.frame{background:var(--paper);container-type:inline-size;border:1px solid #c9c3b4}
+.phone{width:390px;max-width:100%;margin:0 auto}
+section,header,footer{padding:56px 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:18px;border-bottom:1px solid var(--line)}
+.logo{font:500 22px var(--serif)}
+nav{display:none;gap:28px;font-size:15px}
+.menu{font-weight:500}
+.hero{display:grid;gap:32px;padding-top:40px}
+.hero h1{font-size:clamp(44px,8cqw,96px);line-height:1}
+.lead{font-size:18px;max-width:42ch;margin:20px 0 28px}
+.btn{display:inline-block;background:var(--deep);color:var(--paper);padding:14px 24px;border-radius:4px;font-weight:500}
+.ph{background:linear-gradient(160deg,#b9b3a3,#6f766c);min-height:300px;display:flex;align-items:flex-end;padding:12px;color:#fff;font-size:13px;border-radius:4px}
+.clients{padding-inline:20px;display:flex;flex-wrap:wrap;gap:12px 36px;align-items:center;padding-block:24px;border-block:1px solid var(--line);font:400 19px var(--serif);color:#5b645f}
+.clients small{font:13px var(--sans)}
+h2.big{font-size:clamp(32px,4.6cqw,56px);margin-bottom:28px}
+.svc{display:grid;gap:6px;padding:24px 0;border-top:1px solid var(--line)}
+.svc h3{font-size:clamp(28px,3.6cqw,44px)}
+.svc p{max-width:44ch}
+.case{background:var(--deep);color:var(--paper);display:grid;gap:28px}
+.figure{font:400 clamp(72px,15cqw,184px)/.9 var(--serif);font-variant-numeric:tabular-nums}
+.case h2{font-size:clamp(28px,3.4cqw,42px);margin-bottom:14px}
+.case a{color:var(--paper)}
+.steps{list-style:none;display:grid;gap:24px}
+.steps li{border-top:2px solid var(--brass);padding-top:14px}
+.steps b{display:block;font:400 40px var(--serif);color:var(--brass)}
+.steps h3{font-size:24px;margin-bottom:6px}
+blockquote{font:400 clamp(28px,4cqw,48px)/1.2 var(--serif);max-width:24ch}
+blockquote+p{margin-top:20px;font-size:14px}
+.insight{display:grid;gap:24px;border-top:1px solid var(--line)}
+.insight h3{font-size:clamp(28px,3.4cqw,40px);margin-bottom:12px}
+.cta{border-top:1px solid var(--line)}
+.cta h2{font-size:clamp(40px,7cqw,88px);margin-bottom:28px;max-width:14ch}
+footer{background:var(--ink);color:var(--paper);font-size:14px}
+a{color:var(--deep)}
+@container (min-width:760px){
+  section,header,footer{padding-inline:64px}
+  section{padding-block:104px}
+  nav{display:flex}.menu{display:none}
+  .hero{grid-template-columns:7fr 5fr;align-items:end;padding-block:72px;padding-right:0;gap:48px}
+  .hero .ph{min-height:540px;border-radius:4px 0 0 4px}
+  .clients{padding-block:28px;padding-inline:64px}
+  .svc{grid-template-columns:7fr 5fr;align-items:baseline}
+  .case{grid-template-columns:6fr 6fr;align-items:center}
+  .steps{grid-template-columns:repeat(4,1fr)}
+  .insight{grid-template-columns:5fr 7fr;align-items:center}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 style="font-size:44px">Harbourline: design proposal</h1>
+  <p>For your approval before the real pages are built. Grey blocks mark where photos go. Names, figures and quotes are samples.</p>
+
+  <div class="note"><h2>Colour</h2></div>
+  <div class="swatches">
+    <div class="sw" style="background:#F7F5F0">Paper #F7F5F0<br>Page background</div>
+    <div class="sw" style="background:#14201C;color:#F7F5F0">Ink #14201C<br>Text, footer</div>
+    <div class="sw" style="background:#0F3D33;color:#F7F5F0">Ink green #0F3D33<br>Buttons, case study</div>
+    <div class="sw" style="background:#A87B32;color:#14201C">Brass #A87B32<br>Rules and numerals only</div>
+    <div class="sw" style="background:#DDD8CC">Line #DDD8CC<br>Dividers</div>
+  </div>
+
+  <div class="note"><h2>Type</h2></div>
+  <table>
+    <tr><th>Use</th><th>Font</th><th>Phone → desktop</th></tr>
+    <tr><td>Hero headline</td><td>Newsreader 400</td><td>44 → 96px</td></tr>
+    <tr><td>Section heading</td><td>Newsreader 400</td><td>32 → 56px</td></tr>
+    <tr><td>Item heading</td><td>Newsreader 400</td><td>28 → 44px</td></tr>
+    <tr><td>Lead paragraph</td><td>Instrument Sans 400</td><td>18px</td></tr>
+    <tr><td>Body</td><td>Instrument Sans 400</td><td>16px, 60–70 characters a line</td></tr>
+  </table>
+
+  <div class="note"><h2>Home page: desktop</h2></div>
+  <div class="frame" id="desktop">
+    <header><span class="logo">Harbourline</span><nav><span>Services</span><span>Work</span><span>About</span><span>Insights</span><span>Contact</span></nav><span class="menu">Menu</span></header>
+    <section class="hero">
+      <div>
+        <h1>Find what is holding your business back.</h1>
+        <p class="lead">Strategy, operations and finance advice for established companies, from a team in Accra.</p>
+        <span class="btn">Book a consultation</span>
+      </div>
+      <div class="ph">Photo: a working session in an Accra office</div>
+    </section>
+    <div class="clients"><small>Sample clients</small><span>Adom Foods</span><span>Volta Freight</span><span>Kente &amp; Co.</span><span>Osu Clinics</span></div>
+    <section>
+      <h2 class="big">Where we help</h2>
+      <div class="svc"><h3>Strategy</h3><p>Decide which markets, products and branches deserve your money.</p></div>
+      <div class="svc"><h3>Operations</h3><p>Remove the delays and waste between an order and its delivery.</p></div>
+      <div class="svc"><h3>Finance</h3><p>See your cash position clearly and plan the next twelve months.</p></div>
+    </section>
+    <section class="case">
+      <div><div class="figure">31%</div><p>shorter delivery time (sample figure)</p></div>
+      <div><h2>A distributor that kept missing delivery dates</h2><p>We traced the delay to how orders moved between sales and the warehouse, then redesigned that handover.</p><p style="margin-top:16px"><a href="#desktop">Read the sample case study</a></p></div>
+    </section>
+    <section>
+      <h2 class="big">How we work</h2>
+      <ol class="steps">
+        <li><b>1</b><h3>Listen</h3><p>We meet your team and learn how the work really happens.</p></li>
+        <li><b>2</b><h3>Measure</h3><p>We check your figures and find where time and money go.</p></li>
+        <li><b>3</b><h3>Plan</h3><p>You get a short list of changes, in order of value.</p></li>
+        <li><b>4</b><h3>Stay</h3><p>We help your people put the changes into practice.</p></li>
+      </ol>
+    </section>
+    <section style="border-top:1px solid var(--line)">
+      <blockquote>“They showed us the problem in our own numbers, then helped us fix it.”</blockquote>
+      <p>Sample quote, managing director of a fictional company</p>
+    </section>
+    <section class="insight">
+      <div class="ph">Photo: stock in a warehouse</div>
+      <div><h3>Why profitable companies still run out of cash</h3><p>Sample article. How slow collections and large stock orders drain money, and what to watch each week.</p></div>
+    </section>
+    <section class="cta"><h2>Tell us what is slowing you down.</h2><span class="btn">Book a consultation</span></section>
+    <footer><p class="logo">Harbourline</p><p>Accra, Ghana<br>Concept project by Kingsley Korankye Baidu</p></footer>
+  </div>
+
+  <div class="note"><h2>Home page: phone (390px)</h2></div>
+  <div class="frame phone" id="phone"></div>
+</div>
+<script>
+document.getElementById('phone').innerHTML = document.getElementById('desktop').innerHTML;
+</script>
+</body>
+</html>

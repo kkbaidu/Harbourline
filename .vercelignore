@@ -1,0 +1,6 @@
+.claude
+skills-lock.json
+docs
+.env*
+.next
+node_modules
